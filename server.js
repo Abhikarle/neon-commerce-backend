@@ -3,10 +3,11 @@ const cors = require('cors');
 const sqlite3 = require('sqlite3').verbose();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+require('dotenv').config();
 
 const app = express();
-const PORT = 5000;
-const SECRET_KEY = 'super_secret_key_change_in_production';
+const PORT = process.env.PORT || 5000;
+const SECRET_KEY = process.env.JWT_SECRET || 'super_secret_key_change_in_production';
 
 app.use(cors());
 app.use(express.json());
